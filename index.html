@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SigsArch — Un archivio di matematica e fisica. Corsi, appunti e approfondimenti per esplorare la scienza.">
+  <title>SigsArch — Signorini's Archives</title>
+  <!-- Versioni nelle altre lingue: controlla che gli indirizzi corrispondano a quelli reali del sito -->
+  <link rel="alternate" hreflang="it" href="https://sigsarch.com/index.html">
+  <link rel="alternate" hreflang="en" href="https://sigsarch.com/en/index.html">
+  <link rel="stylesheet" href="css/sigsarch.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="SigsArch, vai alla home">Sigs<span>Arch</span></a>
+
+      <nav class="main-nav" aria-label="Principale">
+        <ul class="nav-links">
+          <li><a href="#corsi">Corsi</a></li>
+          <li><a href="#progetto">Il progetto</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang" id="langSwitcher">
+        <button class="lang-button" id="langButton" type="button"
+          aria-expanded="false" aria-controls="langMenu"
+          aria-label="Lingua: Italiano. Cambia lingua / Change language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M2.5 12h19"></path>
+            <path d="M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"></path>
+          </svg>
+          <span>Italiano</span>
+          <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="lang-menu" id="langMenu" hidden>
+          <p class="lang-menu-title">Lingua · Language</p>
+          <ul>
+            <li>
+              <a class="lang-option" href="index.html" lang="it" hreflang="it" aria-current="true">
+                Italiano
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="lang-option" href="en/index.html" lang="en" hreflang="en">
+                English
+                
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- HERO -->
+
+    <section class="hero" id="home" aria-label="Introduzione">
+      <div class="hero-card">
+        <div class="hero-glyph" id="heroGlyph" aria-hidden="true">∫</div>
+
+        <div class="hero-inner">
+          <div class="topic-switch" role="group" aria-label="Scegli un'area">
+            <button class="topic-button" type="button" data-topic="0" aria-pressed="true">Matematica</button>
+            <button class="topic-button" type="button" data-topic="1" aria-pressed="false">Fisica</button>
+            <button class="topic-button" type="button" data-topic="2" aria-pressed="false">Archivio</button>
+          </div>
+
+          <div aria-live="polite">
+            <p class="hero-label" id="heroLabel">SigsArch · Matematica</p>
+            <h1 class="hero-title" id="heroTitle">Il linguaggio della matematica.</h1>
+            <p class="hero-text" id="heroText">Un viaggio attraverso idee, strutture e strumenti matematici per comprendere la complessità del mondo.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#corsi" class="button button-light">Esplora i corsi <span aria-hidden="true">→</span></a>
+            <a href="#progetto" class="button button-ghost">Il progetto</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CORSI -->
+
+    <section class="section" id="corsi" aria-labelledby="corsi-titolo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Corsi</span>
+          <h2 id="corsi-titolo">Percorsi di studio</h2>
+          <p>Percorsi dedicati ad alcuni dei principali ambiti della matematica e della fisica, dalle basi agli argomenti avanzati.</p>
+        </div>
+
+        <div class="courses-grid">
+          <!-- TODO: aggiorna gli href degli altri corsi quando avranno la loro pagina -->
+          <a href="probabilita.html" class="course-card">
+            <span class="course-symbol" aria-hidden="true">ℙ</span>
+            <h3>Teoria della Probabilità</h3>
+            <p>Dalle basi del calcolo delle probabilità allo studio delle variabili aleatorie, delle distribuzioni e dei processi stocastici.</p>
+            <span class="course-link">25 lezioni · Apri il corso <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="#statistica" class="course-card">
+            <span class="course-symbol" aria-hidden="true">σ</span>
+            <h3>Statistica</h3>
+            <p>Gli strumenti matematici e computazionali per interpretare i dati, costruire modelli e affrontare i problemi dell’inferenza statistica.</p>
+            <span class="course-link">Apri il corso <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a href="#meccanica-statistica" class="course-card">
+            <span class="course-symbol" aria-hidden="true">Z</span>
+            <h3>Meccanica Statistica</h3>
+            <p>Dalla descrizione microscopica dei sistemi fisici alle proprietà macroscopiche, attraverso ensemble, modelli e transizioni di fase.</p>
+            <span class="course-link">Apri il corso <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- IL PROGETTO -->
+
+    <section class="section about-section" id="progetto" aria-labelledby="progetto-titolo">
+      <div class="container two-columns">
+        <div>
+          <span class="eyebrow">Il progetto</span>
+          <h2 id="progetto-titolo">Uno spazio per la curiosità scientifica.</h2>
+        </div>
+
+        <div class="about-text">
+          <p>SigsArch, Signorini’s Archives, nasce con l’obiettivo di raccogliere e organizzare contenuti di matematica e fisica in un unico spazio digitale.</p>
+          <p>Il progetto vuole rendere accessibili argomenti scientifici anche complessi attraverso lezioni, appunti e approfondimenti strutturati.</p>
+          <p>Un archivio in continua evoluzione, pensato per studenti universitari, appassionati e curiosi.</p>
+          <a href="#corsi">Scopri i percorsi di studio →</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CONTATTI -->
+
+    <section class="section contact-section" id="contatti" aria-labelledby="contatti-titolo">
+      <div class="container two-columns">
+        <div>
+          <span class="eyebrow">Contatti</span>
+          <h2 id="contatti-titolo">Parliamone.</h2>
+          <p class="contact-description">Hai domande, suggerimenti o vuoi collaborare al progetto? Scrivimi con il modulo, oppure direttamente via email.</p>
+          <a class="contact-email" href="mailto:tommaso.signorini23@gmail.com">tommaso.signorini23@gmail.com</a>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" inputmode="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Oggetto <span>(facoltativo)</span></label>
+            <input type="text" id="subject" name="subject">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Messaggio</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">Invia via email</button>
+
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <a href="#home" class="logo">Sigs<span>Arch</span></a>
+          <p>Signorini’s Archives. Uno spazio dedicato alla matematica, alla fisica e alla divulgazione scientifica.</p>
+        </div>
+
+        <nav class="footer-column" aria-label="Corsi">
+          <h2>Corsi</h2>
+          <ul>
+            <li><a href="probabilita.html">Probabilità</a></li>
+            <li><a href="#corsi">Statistica</a></li>
+            <li><a href="#corsi">Meccanica Statistica</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-column" aria-label="Informazioni">
+          <h2>Informazioni</h2>
+          <ul>
+            <li><a href="#progetto">Il progetto</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+            <li><a href="#contenuto">Torna all’inizio ↑</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SigsArch</span>
+        <span>Signorini’s Archives · Matematica e Fisica</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/sigsarch.js" defer></script>
+
+</body>
+</html>

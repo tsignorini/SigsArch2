@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Corso di Teoria della Probabilità in 25 lezioni: dalla teoria della misura alle martingale e al teorema del limite centrale. Appunti in italiano di SigsArch.">
+  <title>Teoria della Probabilità — Corso | SigsArch</title>
+  <!-- Versioni nelle altre lingue: controlla che gli indirizzi corrispondano a quelli reali del sito -->
+  <link rel="alternate" hreflang="it" href="https://sigsarch.com/probabilita.html">
+  <link rel="alternate" hreflang="en" href="https://sigsarch.com/en/probability.html">
+  <link rel="stylesheet" href="css/sigsarch.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="SigsArch, vai alla home">Sigs<span>Arch</span></a>
+
+      <nav class="main-nav" aria-label="Principale">
+        <ul class="nav-links">
+          <li><a href="index.html#corsi">Corsi</a></li>
+          <li><a href="index.html#progetto">Il progetto</a></li>
+          <li><a href="index.html#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang" id="langSwitcher">
+        <button class="lang-button" id="langButton" type="button"
+          aria-expanded="false" aria-controls="langMenu"
+          aria-label="Lingua: Italiano. Cambia lingua / Change language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M2.5 12h19"></path>
+            <path d="M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"></path>
+          </svg>
+          <span>Italiano</span>
+          <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="lang-menu" id="langMenu" hidden>
+          <p class="lang-menu-title">Lingua · Language</p>
+          <ul>
+            <li>
+              <a class="lang-option" href="probabilita.html" lang="it" hreflang="it" aria-current="true">
+                Italiano
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="lang-option" href="en/probability.html" lang="en" hreflang="en">
+                English
+                
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" data-course="probabilita">
+
+    <nav class="container breadcrumb" aria-label="Percorso">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#corsi">Corsi</a></li>
+        <li><span aria-current="page">Teoria della Probabilità</span></li>
+      </ol>
+    </nav>
+
+
+    <!-- INTESTAZIONE DEL CORSO -->
+
+    <section class="hero course-hero" aria-labelledby="corso-titolo">
+      <div class="hero-card">
+        <div class="hero-glyph" aria-hidden="true">ℙ</div>
+
+        <div class="hero-inner">
+          <p class="hero-label">Corso · Matematica</p>
+          <h1 class="hero-title" id="corso-titolo">Teoria della Probabilità</h1>
+          <p class="hero-text">Dalla teoria della misura alle martingale, fino al teorema del limite centrale. Un percorso rigoroso, diviso in lezioni da seguire in ordine, con esempi, esercizi svolti e figure.</p>
+
+          <ul class="course-facts" aria-label="Il corso in breve">
+            <li>25 lezioni</li>
+            <li>5 parti</li>
+            <li>Livello universitario</li>
+            <li>In italiano</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#lezioni" class="button button-light" id="resumeLink">
+              <span id="resumeText">Vai alle lezioni</span> <span aria-hidden="true">→</span>
+            </a>
+            <a href="#prima-di-iniziare" class="button button-ghost">Come seguire il corso</a>
+            <a href="#libri" class="button button-ghost">Libri consigliati</a>
+          </div>
+
+          <div class="progress">
+            <div class="progress-label">
+              <span id="progressText">0 di 25 lezioni lette</span>
+              <span>Salvato su questo dispositivo</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PRIMA DI INIZIARE -->
+
+    <section class="section" id="prima-di-iniziare" aria-labelledby="guida-titolo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Prima di iniziare</span>
+          <h2 id="guida-titolo">Come seguire il corso</h2>
+          <p>Che cosa serve sapere prima di partire e come ottenere il massimo da ogni lezione.</p>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>Requisiti</h3>
+            <ul>
+              <li><strong>Analisi matematica:</strong> successioni, serie, limiti, integrale di Riemann.</li>
+              <li><strong>Insiemi:</strong> unioni e intersezioni (anche numerabili), complementari, controimmagini di funzioni.</li>
+              <li><strong>Topologia della retta:</strong> insiemi aperti e chiusi in ℝ.</li>
+              <li><strong>Probabilità elementare:</strong> utile ma non indispensabile. Aver già visto variabili discrete e continue e il valore atteso aiuta a riconoscere le idee dietro le definizioni astratte.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>Come leggere le lezioni</h3>
+            <ul>
+              <li><strong>Segui l’ordine.</strong> Ogni lezione si apre con i prerequisiti e si chiude con il collegamento alla successiva.</li>
+              <li><strong>Non scoraggiarti nella Parte I.</strong> La teoria della misura è la parte più astratta del corso: è il prezzo da pagare per tutto ciò che viene dopo.</li>
+              <li><strong>Rifai le dimostrazioni.</strong> Dopo aver letto una dimostrazione, prova a ricostruirla da solo su un foglio.</li>
+              <li><strong>Non saltare esempi ed esercizi.</strong> È lì che le definizioni prendono un significato concreto.</li>
+              <li><strong>Hai poco tempo?</strong> Le lezioni <a href="#lezione-01">1</a>, <a href="#lezione-15">15</a> e <a href="#lezione-19">19</a> si leggono anche da sole.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- LIBRI CONSIGLIATI -->
+
+    <section class="section books-section" id="libri" aria-labelledby="libri-titolo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Da affiancare al corso</span>
+          <h2 id="libri-titolo">Libri consigliati</h2>
+          <p>Due testi da tenere accanto alle lezioni per approfondire, vedere gli argomenti da un’altra angolazione e allenarsi con gli esercizi.</p>
+        </div>
+
+        <div class="books-grid">
+
+          <article class="book">
+            <div class="book-cover williams" aria-hidden="true">
+              <span class="book-cover-title">Probability with Martingales</span>
+              <span class="book-cover-author">D. Williams</span>
+            </div>
+            <div>
+              <p class="book-author">David Williams</p>
+              <h3>Probability with Martingales</h3>
+              <p class="book-edition">Cambridge University Press</p>
+              <p class="book-why">Breve, diretto e pieno di intuizione: costruisce la teoria della misura pensando già alle martingale. Il compagno ideale da leggere in parallelo.</p>
+              <p class="book-fit">Utile soprattutto per le Parti I–IV.</p>
+              <!-- TODO: inserisci il link d’acquisto (eventualmente con codice affiliato) -->
+              <a href="#" class="button button-light">Dove acquistarlo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="book">
+            <div class="book-cover durrett" aria-hidden="true">
+              <span class="book-cover-title">Probability: Theory and Examples</span>
+              <span class="book-cover-author">R. Durrett</span>
+            </div>
+            <div>
+              <p class="book-author">Rick Durrett</p>
+              <h3>Probability: Theory and Examples</h3>
+              <p class="book-edition">Cambridge University Press</p>
+              <p class="book-why">Il riferimento completo: leggi dei grandi numeri, limite centrale, martingale e moltissimi esercizi. Da consultare quando vuoi andare oltre quanto visto nelle lezioni.</p>
+              <p class="book-fit">Utile soprattutto per le Parti III–V.</p>
+              <!-- TODO: inserisci il link d’acquisto (eventualmente con codice affiliato) -->
+              <a href="#" class="button button-light">Dove acquistarlo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- LEZIONI -->
+
+    <section class="section" id="lezioni" aria-labelledby="lezioni-titolo">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Il corso</span>
+          <h2 id="lezioni-titolo">Lezioni</h2>
+          <p>Scegli una parte o scorri tutte le lezioni. Segna quelle che hai letto: il tuo avanzamento resta salvato in questo browser.</p>
+        </div>
+
+        <div class="lessons-toolbar">
+          <div class="part-filter" role="group" aria-label="Mostra una parte del corso">
+            <button class="part-button" type="button" data-part="all" aria-pressed="true">Tutte le parti</button>
+            <button class="part-button" type="button" data-part="1" aria-pressed="false">I · Fondamenti di teoria della misura</button>
+            <button class="part-button" type="button" data-part="2" aria-pressed="false">II · Variabili aleatorie e indipendenza</button>
+            <button class="part-button" type="button" data-part="3" aria-pressed="false">III · Integrazione e convergenza</button>
+            <button class="part-button" type="button" data-part="4" aria-pressed="false">IV · Attesa condizionata e martingale</button>
+            <button class="part-button" type="button" data-part="5" aria-pressed="false">V · Funzioni caratteristiche e limite centrale</button>
+          </div>
+        </div>
+
+        <section class="part" data-part="1" aria-labelledby="parte-1">
+          <div class="part-header">
+            <h3 id="parte-1">Parte I · Fondamenti di teoria della misura</h3>
+            <p>Lezioni 1–5 · 5 lezioni</p>
+          </div>
+          <ol class="lesson-list" start="1">
+          <li class="lesson" id="lezione-01" data-lesson="01">
+            <a class="lesson-link" href="probabilita/01-galton-watson.html">
+              <span class="lesson-thumb" aria-hidden="true"><span>μ</span><span class="lesson-number">01</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 1 · Prologo<span class="badge badge-solo">Si legge anche da sola</span><span class="badge badge-done" hidden>Letta</span></span>
+                <h4 class="lesson-title">Il processo di Galton–Watson</h4>
+                <span class="lesson-desc">Una popolazione in cui ogni individuo genera figli a caso: quando si estingue? Un problema concreto che motiva tutta la teoria che segue.</span>
+              </div>
+            </a>
+            <label class="lesson-check"><input type="checkbox" data-lesson="01"> Letta</label>
+          </li>
+          <li class="lesson is-soon" id="lezione-02" data-lesson="02">
+            <!-- Da pubblicare: href="probabilita/02-sigma-algebre.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>σ</span><span class="lesson-number">02</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 2<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">σ-algebre e σ-algebra di Borel</h4>
+                <span class="lesson-desc">Quali insiemi possiamo misurare: algebre, σ-algebre, σ-algebra generata e i boreliani di ℝ.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-03" data-lesson="03">
+            <!-- Da pubblicare: href="probabilita/03-misure.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>λ</span><span class="lesson-number">03</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 3<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Misure, π-sistemi e misura di Lebesgue</h4>
+                <span class="lesson-desc">Spazi di misura e di probabilità, unicità tramite π-sistemi e costruzione della misura di Lebesgue su (0,1].</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-04" data-lesson="04">
+            <!-- Da pubblicare: href="probabilita/04-proprieta-misure.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>↑</span><span class="lesson-number">04</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 4<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Proprietà e continuità delle misure</h4>
+                <span class="lesson-desc">Continuità dal basso e dall’alto, insiemi trascurabili ed eventi quasi certi.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-05" data-lesson="05">
+            <!-- Da pubblicare: href="probabilita/05-borel-cantelli.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>∞</span><span class="lesson-number">05</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 5<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Limsup, liminf e primo lemma di Borel–Cantelli</h4>
+                <span class="lesson-desc">Che cosa vuol dire che un evento accade infinite volte, e quando possiamo escluderlo.</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="part" data-part="2" aria-labelledby="parte-2">
+          <div class="part-header">
+            <h3 id="parte-2">Parte II · Variabili aleatorie e indipendenza</h3>
+            <p>Lezioni 6–9 · 4 lezioni</p>
+          </div>
+          <ol class="lesson-list" start="6">
+          <li class="lesson is-soon" id="lezione-06" data-lesson="06">
+            <!-- Da pubblicare: href="probabilita/06-variabili-aleatorie.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>X</span><span class="lesson-number">06</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 6<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Variabili aleatorie e misurabilità</h4>
+                <span class="lesson-desc">Funzioni misurabili, criterio sui generatori, successioni di variabili e σ-algebre generate.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-07" data-lesson="07">
+            <!-- Da pubblicare: href="probabilita/07-legge-e-ripartizione.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>F</span><span class="lesson-number">07</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 7<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Legge, ripartizione e rappresentazione di Skorokhod</h4>
+                <span class="lesson-desc">La distribuzione di una variabile, la funzione di ripartizione e come costruire variabili con legge assegnata.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-08" data-lesson="08">
+            <!-- Da pubblicare: href="probabilita/08-indipendenza.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>⊥</span><span class="lesson-number">08</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 8<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Indipendenza e secondo lemma di Borel–Cantelli</h4>
+                <span class="lesson-desc">Indipendenza di eventi, variabili e σ-algebre, il criterio dei π-sistemi e il secondo lemma di Borel–Cantelli.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-09" data-lesson="09">
+            <!-- Da pubblicare: href="probabilita/09-legge-zero-uno.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">0/1</span><span class="lesson-number">09</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 9<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Legge 0-1 di Kolmogorov</h4>
+                <span class="lesson-desc">La σ-algebra coda: perché certi eventi hanno probabilità 0 oppure 1. Con esercizi svolti.</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="part" data-part="3" aria-labelledby="parte-3">
+          <div class="part-header">
+            <h3 id="parte-3">Parte III · Integrazione e convergenza</h3>
+            <p>Lezioni 10–15 · 6 lezioni</p>
+          </div>
+          <ol class="lesson-list" start="10">
+          <li class="lesson is-soon" id="lezione-10" data-lesson="10">
+            <!-- Da pubblicare: href="probabilita/10-integrale-lebesgue.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>∫</span><span class="lesson-number">10</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 10<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">L’integrale di Lebesgue</h4>
+                <span class="lesson-desc">Dalle funzioni semplici alle funzioni integrabili, passo dopo passo.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-11" data-lesson="11">
+            <!-- Da pubblicare: href="probabilita/11-passaggio-al-limite.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">Lᵖ</span><span class="lesson-number">11</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 11<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Passaggio al limite e spazi Lᵖ</h4>
+                <span class="lesson-desc">Convergenza monotona, lemma di Fatou, convergenza dominata e le disuguaglianze di Jensen, Hölder e Minkowski.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-12" data-lesson="12">
+            <!-- Da pubblicare: href="probabilita/12-convergenze-lfgn.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">Sₙ/n</span><span class="lesson-number">12</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 12<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Modi di convergenza e legge forte dei grandi numeri</h4>
+                <span class="lesson-desc">Convergenza quasi certa, in probabilità e in Lᵖ, le loro relazioni e una prima legge forte.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-13" data-lesson="13">
+            <!-- Da pubblicare: href="probabilita/13-prodotto-fubini.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>×</span><span class="lesson-number">13</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 13<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Radon–Nikodym, misura prodotto e Fubini</h4>
+                <span class="lesson-desc">Densità tra misure, spazi prodotto, il teorema di Fubini e un controesempio istruttivo.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-14" data-lesson="14">
+            <!-- Da pubblicare: href="probabilita/14-somme-indipendenti.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>∗</span><span class="lesson-number">14</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 14<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Somme indipendenti e leggi congiunte</h4>
+                <span class="lesson-desc">Convoluzione, densità marginali, indipendenza sullo spazio prodotto e prodotti infiniti.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-15" data-lesson="15">
+            <!-- Da pubblicare: href="probabilita/15-collezionista-weierstrass.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">Bₙ</span><span class="lesson-number">15</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 15<span class="badge badge-solo">Si legge anche da sola</span><span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Il collezionista di figurine e il teorema di Weierstrass</h4>
+                <span class="lesson-desc">Due applicazioni: quanto serve per completare l’album, e una dimostrazione probabilistica di un teorema di analisi.</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="part" data-part="4" aria-labelledby="parte-4">
+          <div class="part-header">
+            <h3 id="parte-4">Parte IV · Attesa condizionata e martingale</h3>
+            <p>Lezioni 16–23 · 8 lezioni</p>
+          </div>
+          <ol class="lesson-list" start="16">
+          <li class="lesson is-soon" id="lezione-16" data-lesson="16">
+            <!-- Da pubblicare: href="probabilita/16-attesa-condizionata.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>𝔼</span><span class="lesson-number">16</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 16<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">L’attesa condizionata</h4>
+                <span class="lesson-desc">Dall’esempio discreto alla definizione di Kolmogorov, con tutte le proprietà fondamentali.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-17" data-lesson="17">
+            <!-- Da pubblicare: href="probabilita/17-martingale.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">Mₙ</span><span class="lesson-number">17</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 17<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Martingale e sistemi di gioco</h4>
+                <span class="lesson-desc">Filtrazioni, martingale, esempi fondamentali e perché nessuna strategia batte un gioco equo.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-18" data-lesson="18">
+            <!-- Da pubblicare: href="probabilita/18-tempi-arresto.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>τ</span><span class="lesson-number">18</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 18<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Tempi d’arresto e arresto opzionale</h4>
+                <span class="lesson-desc">Processi arrestati, convergenza delle submartingale e il teorema dell’arresto opzionale di Doob.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-19" data-lesson="19">
+            <!-- Da pubblicare: href="probabilita/19-abracadabra-penney.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">ABRA</span><span class="lesson-number">19</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 19<span class="badge badge-solo">Si legge anche da sola</span><span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">ABRACADABRA e il gioco di Penney</h4>
+                <span class="lesson-desc">Quanto deve aspettare una scimmia per scrivere ABRACADABRA? E perché in certi giochi chi sceglie per secondo vince.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-20" data-lesson="20">
+            <!-- Da pubblicare: href="probabilita/20-decomposizione-doob.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">M+A</span><span class="lesson-number">20</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 20<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Decomposizione di Doob e disuguaglianze massimali</h4>
+                <span class="lesson-desc">Separare la parte martingala dal trend, e controllare il massimo di una martingala.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-21" data-lesson="21">
+            <!-- Da pubblicare: href="probabilita/21-uniforme-integrabilita.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">UI</span><span class="lesson-number">21</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 21<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Uniforme integrabilità e teoremi di Lévy</h4>
+                <span class="lesson-desc">Quando la convergenza quasi certa diventa convergenza in L¹, con la legge forte di Kolmogorov come applicazione.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-22" data-lesson="22">
+            <!-- Da pubblicare: href="probabilita/22-martingale-l2.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">L²</span><span class="lesson-number">22</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 22<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Martingale in L² e somme indipendenti</h4>
+                <span class="lesson-desc">Incrementi ortogonali e criteri di convergenza per serie di variabili indipendenti.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-23" data-lesson="23">
+            <!-- Da pubblicare: href="probabilita/23-galton-watson-martingale.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span class="lesson-small">Zₙ</span><span class="lesson-number">23</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 23<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Galton–Watson rivisitato</h4>
+                <span class="lesson-desc">Si torna al prologo con gli strumenti delle martingale, e alla decomposizione di Doob di una passeggiata aleatoria.</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </section>
+
+        <section class="part" data-part="5" aria-labelledby="parte-5">
+          <div class="part-header">
+            <h3 id="parte-5">Parte V · Funzioni caratteristiche e limite centrale</h3>
+            <p>Lezioni 24–25 · 2 lezioni</p>
+          </div>
+          <ol class="lesson-list" start="24">
+          <li class="lesson is-soon" id="lezione-24" data-lesson="24">
+            <!-- Da pubblicare: href="probabilita/24-funzioni-caratteristiche.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>φ</span><span class="lesson-number">24</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 24<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Funzioni caratteristiche</h4>
+                <span class="lesson-desc">Definizione, proprietà, teoremi di inversione e di unicità.</span>
+              </div>
+            </div>
+          </li>
+          <li class="lesson is-soon" id="lezione-25" data-lesson="25">
+            <!-- Da pubblicare: href="probabilita/25-limite-centrale.html" -->
+            <div class="lesson-link">
+              <span class="lesson-thumb" aria-hidden="true"><span>Φ</span><span class="lesson-number">25</span></span>
+              <div class="lesson-body">
+                <span class="lesson-meta">Lezione 25 · Finale<span class="badge">In arrivo</span></span>
+                <h4 class="lesson-title">Convergenza in distribuzione e limite centrale</h4>
+                <span class="lesson-desc">Convergenza debole, i teoremi fondamentali e il teorema del limite centrale.</span>
+              </div>
+            </div>
+          </li>
+          </ol>
+        </section>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Sigs<span>Arch</span></a>
+          <p>Signorini’s Archives. Uno spazio dedicato alla matematica, alla fisica e alla divulgazione scientifica.</p>
+        </div>
+
+        <nav class="footer-column" aria-label="Corsi">
+          <h2>Corsi</h2>
+          <ul>
+            <li><a href="probabilita.html">Probabilità</a></li>
+            <li><a href="index.html#corsi">Statistica</a></li>
+            <li><a href="index.html#corsi">Meccanica Statistica</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-column" aria-label="Informazioni">
+          <h2>Informazioni</h2>
+          <ul>
+            <li><a href="index.html#progetto">Il progetto</a></li>
+            <li><a href="index.html#contatti">Contatti</a></li>
+            <li><a href="#contenuto">Torna all’inizio ↑</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SigsArch</span>
+        <span>Signorini’s Archives · Matematica e Fisica</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/sigsarch.js" defer></script>
+
+</body>
+</html>
